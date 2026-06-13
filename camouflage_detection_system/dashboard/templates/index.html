@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Camouflage Detection & Surveillance Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Google Fonts for premium typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <i class="fa-solid fa-shield-halved logo-icon"></i>
+                <h2>CamouDetect OS</h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active"><i class="fa-solid fa-video"></i> Live Monitor</a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-map-location-dot"></i> Geo-Tracking</a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-file-contract"></i> Event Logs</a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-chart-line"></i> Analytics</a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+            </nav>
+
+            <div class="system-health">
+                <h3>System Health</h3>
+                <div class="health-metric">
+                    <span>CPU</span>
+                    <span id="cpu-val">0%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="cpu-bar" style="width: 0%;"></div></div>
+                
+                <div class="health-metric">
+                    <span>RAM</span>
+                    <span id="ram-val">0%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="ram-bar" style="width: 0%;"></div></div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-header">
+                <h1>Command Center</h1>
+                <div class="header-controls">
+                    <div class="status-indicator">
+                        <div class="pulse-dot"></div>
+                        <span>System Active</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Video Feed Section -->
+            <section class="video-section">
+                <div class="video-container">
+                    <img src="{{ url_for('video_feed') }}" id="main-feed" alt="Surveillance Feed">
+                    
+                    <!-- Overlay Controls on Video -->
+                    <div class="video-overlay-controls">
+                        <div class="control-group">
+                            <label for="source-select">Source:</label>
+                            <select id="source-select">
+                                <option value="0">Webcam (Default)</option>
+                                <option value="rtsp://your-drone-stream">Drone RTSP Stream</option>
+                                <option value="video.mp4">Local Video File</option>
+                            </select>
+                        </div>
+                        
+                        <div class="control-group toggle-group">
+                            <label class="switch">
+                              <input type="checkbox" id="sr-toggle">
+                              <span class="slider round"></span>
+                            </label>
+                            <span>Real-ESRGAN (Super Res)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Side Panel for Analytics -->
+                <div class="analytics-panel">
+                    <div class="stat-card">
+                        <i class="fa-solid fa-crosshairs"></i>
+                        <div class="stat-info">
+                            <h4>Active Detections</h4>
+                            <h2 id="detection-count">0</h2>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <div class="stat-info">
+                            <h4>Processing FPS</h4>
+                            <h2 id="fps-count">0.0</h2>
+                        </div>
+                    </div>
+                    
+                    <div class="recent-events">
+                        <h3>Recent Events</h3>
+                        <ul id="event-list">
+                            <li><i class="fa-solid fa-bell text-warning"></i> System Initialized</li>
+                            <!-- Populated dynamically via JS if needed, currently static for UI demo -->
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

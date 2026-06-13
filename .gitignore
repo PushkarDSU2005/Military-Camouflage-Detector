@@ -1,0 +1,11 @@
+.venv/
+*.pt
+__pycache__/
+*.pyc
+*.engine
+camouflage_detection_system/dataset/
+camouflage_detection_system/Drone surveillance dataset/
+camouflage_detection_system/Military camouflage dataset 1/
+camouflage_detection_system/Military camouflage dataset 2/
+camouflage_detection_system/logs/
+camouflage_detection_system/training/runs/
